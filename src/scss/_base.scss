@@ -91,7 +91,7 @@
     }
 
     a {
-        @apply text-secondary no-underline hover:underline inline-block;
+        @apply cursor-pointer no-underline hover:underline inline-block;
     }
 
     main ul {
