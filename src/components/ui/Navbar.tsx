@@ -1,4 +1,3 @@
-import images from "../../../public/images/AllImages";
 
 export default function Navbar() {
   const navbarItems = ["Impact", "About", "Services", "Customer Case", "Contact"];
@@ -7,7 +6,7 @@ export default function Navbar() {
     <nav className="w-full flex justify-between items-center py-4 px-10 ">
       {/* Left Logo */}
       <img
-        src={images.hero1}
+        src='/images/hero1'
         alt="Dermastack Banner"
         className="w-40 md:w-56 h-auto"
       />

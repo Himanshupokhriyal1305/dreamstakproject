@@ -1,7 +1,7 @@
 
 const ServicesSection = () => {
   return (
-    <section className=" ">
+    <section className="services-section bg-accent ">
       {/* Top Section */}
       <div className="px-6 md:px-20 pt-12 md:pt-20">
         <p className="font-default text-[44px] leading-[50px]  md:text-[80px] md:leading-[80px] ">
@@ -46,10 +46,10 @@ const ServicesSection = () => {
 
           {/* Text (8 columns on md and up) */}
           <div className=" md:col-span-8 flex flex-col justify-center items-center md:items-start">
-            <p className="text-[30px] leading-[46px] md:text-[78px] md:leading-[90px] text-info ">
+            <p className="text-[30px] leading-[46px] md:text-[78px] md:leading-[90px] text-alt ">
               Build Your DreamStack
             </p>
-            <p className="text-info text-[16px] leading-[24px] md:text-[32px] md:leading-[40px] ">
+            <p className="text-alt text-[16px] leading-[24px] md:text-[32px] md:leading-[40px] ">
               We fulfill aspirations for people and brands on digital. Whether
               it’s conversations, clicks, or conversions — we’ve got you
               covered.

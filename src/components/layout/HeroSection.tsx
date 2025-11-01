@@ -1,8 +1,8 @@
 
-export default function MainSection() {
+export default function HeroSection() {
   const navItems = ["About", "Impact", "Services", "Customer Case", "Contact"];
 
-  return <section className="hero-section text-center py-5 bg-white">
+  return <section className="hero-section text-center py-5 bg-accent">
       <div className="container mx-auto px-md">
         <img src= "/images/hero_logo.png"
           alt="Dermastack Banner"
@@ -28,7 +28,7 @@ export default function MainSection() {
           </ul>
         </nav>
 
-        <div className="text-center mt-10 text-secondary text-[44px] leading-[55px] md:text-[84px]  md:leading-[100px]">
+        <div className="text-center mt-10 text-secondary text-[44px] leading-[55px] md:text-[80px]  md:leading-[100px]">
           <span className="block">Making</span>
           <span className="block">Digital Dreams</span>
           <span className="block">Come True</span>
