@@ -1,6 +1,21 @@
 import { useState } from "react";
 
-const serviceCategories = {
+// ✅ Step 1: Define a clear TypeScript type for services
+interface ServiceItem {
+  id: number;
+  title: string;
+  img: string;
+}
+
+type ServiceCategory =
+  | "Digital Discovery"
+  | "Digital Discovery Marketing"
+  | "Digital Discovery & CRM"
+  | "Web & UX"
+  | "Digital Discovery & Creative";
+
+// ✅ Step 2: Properly type the object
+const serviceCategories: Record<ServiceCategory, ServiceItem[]> = {
   "Digital Discovery": [
     {
       id: 1,
@@ -30,131 +45,57 @@ const serviceCategories = {
   ],
 
   "Digital Discovery Marketing": [
-    {
-      id: 1,
-      title: "PPC campaigns that convert",
-      img: "/images/services2.png",
-    },
-    {
-      id: 2,
-      title: "Meta & Google Ads optimization",
-      img: "/images/services3.png",
-    },
-    {
-      id: 3,
-      title: "Digital Discovery reporting dashboards",
-      img: "/images/services4.png",
-    },
-    {
-      id: 4,
-      title: "Ad creatives & copy testing",
-      img: "/images/services5.png",
-    },
+    { id: 1, title: "PPC campaigns that convert", img: "/images/services2.png" },
+    { id: 2, title: "Meta & Google Ads optimization", img: "/images/services3.png" },
+    { id: 3, title: "Digital Discovery reporting dashboards", img: "/images/services4.png" },
+    { id: 4, title: "Ad creatives & copy testing", img: "/images/services5.png" },
     { id: 5, title: "ROI & conversion tracking", img: "/images/services6.png" },
   ],
 
   "Digital Discovery & CRM": [
-    {
-      id: 1,
-      title: "Customer segmentation strategy",
-      img: "/images/services2.png",
-    },
+    { id: 1, title: "Customer segmentation strategy", img: "/images/services2.png" },
     { id: 2, title: "CRM automation workflows", img: "/images/services3.png" },
-    {
-      id: 3,
-      title: "Data dashboarding & insights",
-      img: "/images/services4.png",
-    },
-    {
-      id: 4,
-      title: "Attribution & data modeling",
-      img: "/images/services5.png",
-    },
-    {
-      id: 5,
-      title: "Customer retention Digital Discovery",
-      img: "/images/services6.png",
-    },
+    { id: 3, title: "Data dashboarding & insights", img: "/images/services4.png" },
+    { id: 4, title: "Attribution & data modeling", img: "/images/services5.png" },
+    { id: 5, title: "Customer retention Digital Discovery", img: "/images/services6.png" },
   ],
 
   "Web & UX": [
-    {
-      id: 1,
-      title: "Modern UI/UX design strategy",
-      img: "/images/services2.png",
-    },
-    {
-      id: 2,
-      title: "Responsive website development",
-      img: "/images/services3.png",
-    },
-    {
-      id: 3,
-      title: "User testing & optimization",
-      img: "/images/services4.png",
-    },
-    {
-      id: 4,
-      title: "Figma prototypes & mockups",
-      img: "/images/services5.png",
-    },
-    {
-      id: 5,
-      title: "Accessibility & speed improvement",
-      img: "/images/services6.png",
-    },
+    { id: 1, title: "Modern UI/UX design strategy", img: "/images/services2.png" },
+    { id: 2, title: "Responsive website development", img: "/images/services3.png" },
+    { id: 3, title: "User testing & optimization", img: "/images/services4.png" },
+    { id: 4, title: "Figma prototypes & mockups", img: "/images/services5.png" },
+    { id: 5, title: "Accessibility & speed improvement", img: "/images/services6.png" },
   ],
 
   "Digital Discovery & Creative": [
-    {
-      id: 1,
-      title: "Brand storytelling & Digital Discovery calendars",
-      img: "/images/services2.png",
-    },
-    {
-      id: 2,
-      title: "Video & visual campaign design",
-      img: "/images/services3.png",
-    },
-    {
-      id: 3,
-      title: "Copywriting for engagement",
-      img: "/images/services4.png",
-    },
-    {
-      id: 4,
-      title: "Blog & social Digital Discovery strategy",
-      img: "/images/services5.png",
-    },
-    {
-      id: 5,
-      title: "Creative direction & shoots",
-      img: "/images/services6.png",
-    },
+    { id: 1, title: "Brand storytelling & Digital Discovery calendars", img: "/images/services2.png" },
+    { id: 2, title: "Video & visual campaign design", img: "/images/services3.png" },
+    { id: 3, title: "Copywriting for engagement", img: "/images/services4.png" },
+    { id: 4, title: "Blog & social Digital Discovery strategy", img: "/images/services5.png" },
+    { id: 5, title: "Creative direction & shoots", img: "/images/services6.png" },
   ],
 };
 
+// ✅ Step 3: Functional component with proper typing
 const Services = () => {
-  const [activeCategory, setActiveCategory] = useState("Digital Discovery");
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("Digital Discovery");
   const currentServices = serviceCategories[activeCategory];
 
   return (
     <section className="bg-[#E9D9C5] text-[#333] py-16 px-6 md:px-16 transition-all duration-500">
-      <h2
-        className="text-4xl md:text-5xl text-center font-bold mb-4 font-default"
-      >
-        {activeCategory === "Digital Discovery"
-          ? "Get Found First"
-          : activeCategory}
+      <h2 className="text-4xl md:text-5xl text-center font-bold mb-4 font-default">
+        {activeCategory === "Digital Discovery" ? "Get Found First" : activeCategory}
       </h2>
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 ">
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
         {/* 🟠 Left Sidebar */}
         <div>
           <h3 className="uppercase text-sm tracking-widest mb-14 font-semibold text-gray-700">
             Services
           </h3>
           <ul className="space-y-3 text-lg">
-            {Object.keys(serviceCategories).map((category) => (
+            {(Object.keys(serviceCategories) as ServiceCategory[]).map((category) => (
               <li
                 key={category}
                 onClick={() => setActiveCategory(category)}
@@ -173,24 +114,21 @@ const Services = () => {
         {/* 🟢 Right Content */}
         <div className="lg:col-span-3 transition-all duration-300">
           <div className="bg-white text-center flex justify-center">
-            <p className="text-[19px]  w-5xl  py-4">
+            <p className="text-[19px] w-5xl py-4">
               {activeCategory === "Digital Discovery"
                 ? "Whether it’s SEO, YouTube or AI, people are doing the searching — and we know exactly what they’re looking for! Our Digital Discovery services ensure you’re one of the top brands visible when customers begin their search journey."
                 : `Explore our ${activeCategory} services designed to help your brand perform better and grow consistently across channels.`}
             </p>
           </div>
+
           {/* 🧩 Service Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6 mt-3">
             {currentServices.map((item) => (
               <div
                 key={item.id}
-                className="bg-white  overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.03] transition-transform duration-300"
+                className="bg-white overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.03] transition-transform duration-300"
               >
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-[300px] object-cover"
-                />
+                <img src={item.img} alt={item.title} className="w-full h-[300px] object-cover" />
                 <div className="bg-[#333] text-white px-4 pt-4 h-[100px] flex flex-col justify-between">
                   <span className="text-sm font-semibold opacity-70">
                     {item.id < 10 ? `0${item.id}` : item.id}.
